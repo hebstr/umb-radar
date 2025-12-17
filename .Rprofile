@@ -8,4 +8,4 @@ library(hebstr)
 
 update_geom_defaults("text", list(family = "Luciole"))
 
-print(conflicted::conflict_scout())
+# print(conflicted::conflict_scout())
