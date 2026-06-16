@@ -1,0 +1,13 @@
+[project]
+name = "umb-radar"
+r_version = "4.5.3"
+
+repositories = [
+    {alias = "CRAN", url = "https://packagemanager.posit.co/cran/latest"},
+]
+
+dependencies = [
+    { name = "hebstr", git = "https://github.com/hebstr/hebstr.git", branch = "main" },
+    { name = "ggradar", git = "https://github.com/ricardo-bion/ggradar.git", branch = "master" },
+    "tidyverse",
+]

@@ -27,32 +27,29 @@
   plot.extent.y.sf = 1.1
 )
 
-c("any_grade", "grade3") |>
-  set_names() |>
-  imap(
-    ~ read_delim(glue("data/BIOMEDE_AE_{.}.csv")) |>
-      pivot_longer(
-        cols = -1,
-        names_to = "trt",
-        values_to = .
-      ) |>
-      mutate(
-        "{.}" := .data[[.]] |> str_remove("%") |> as.numeric(),
-        "{.}" := .data[[.]] / 100 |> round(1)
-      ) |>
-      pivot_wider(
-        names_from = 1,
-        values_from = all_of(.)
-      ) |>
-      ggradar(!!!.params) |>
-      rlang::inject() +
-      guides(color = guide_legend(position = "inside")) +
-      theme(
-        legend.key = element_blank(),
-        legend.background = element_blank()
-      )
-  ) |>
-  easy_out_map(
-    filename = "fig_ae",
-    size = c(9, 12)
-  )
+fig_ae <- imap(
+  set_names(c("any_grade", "grade3")),
+  ~ read_delim(str_glue("data/BIOMEDE_AE_{.}.csv")) |>
+    pivot_longer(
+      cols = -1,
+      names_to = "trt",
+      values_to = .
+    ) |>
+    mutate(
+      "{.}" := .data[[.]] |> str_remove("%") |> as.numeric(),
+      "{.}" := .data[[.]] / 100 |> round(1)
+    ) |>
+    pivot_wider(
+      names_from = 1,
+      values_from = all_of(.)
+    ) |>
+    ggradar(!!!.params) |>
+    rlang::inject() +
+    guides(color = guide_legend(position = "inside")) +
+    theme(
+      legend.key = element_blank(),
+      legend.background = element_blank()
+    )
+)
+
+easy_out_map(fig_ae, width = 12, height = 9)

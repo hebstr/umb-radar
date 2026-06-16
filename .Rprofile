@@ -1,11 +1,10 @@
-source("~/.Rprofile")
-source("renv/activate.R")
+# 2024-09-23
+
+source("rv/scripts/rvr.R")
+source("rv/scripts/activate.R")
 
 library(tidyverse)
-library(glue)
 library(ggradar)
 library(hebstr)
 
 update_geom_defaults("text", list(family = "Luciole"))
-
-# print(conflicted::conflict_scout())
